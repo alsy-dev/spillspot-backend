@@ -15,19 +15,19 @@ services:
   #     - server-net
     
   node-server:
-    image: 'node:24-alpine'
-    working_dir: '/home/node/server'
-    restart: always
+    build: .
+    # working_dir: '/home/node/server'
+    # restart: always
     environment:
       - NODE_ENV=production
       - PORT=8082
-    volumes:
-      - ./:/home/node/server
+    # volumes:
+    #   - ./:/home/node/server
     networks:
       - server-net
     # depends_on:
     #   - mongodb
-    command: ['node', 'server.js']
+    # command: ['node', 'server.js']
 
   nginx-server:
     image: 'nginx:stable-alpine'
