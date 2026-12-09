@@ -1,0 +1,20 @@
+db.users.insertOne({
+    nama: 'Bandung Indah Plaza',
+    categories: 'Pusat perbelanjaan',
+    deskripsi: 'lorem ipsum',
+    image: 'PATH',
+    inside: null,
+    lokasi: {
+        type: "Point",
+        coordinates: [107.61083114635059, -6.908626894723024],
+    },
+    reviews: {
+        rating: 48,
+        jumlah: 347,
+        content: [
+            {username: 'ali', judul: 'gacor', deskripsi: 'keren', rating: 50},
+            {username: 'kucing', judul: 'meong', deskripsi: 'meong', rating: 46}
+        ]
+    },
+    parkir: null}
+)

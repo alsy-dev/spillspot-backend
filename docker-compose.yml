@@ -1,7 +1,23 @@
 services:
+
+  mongodb:
+    image: 'mongo:latest'
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASS}
+    # ports:
+    #   - "5432:5432"
+    volumes:
+      - mongoData:/var/lib/postgresql
+    networks:
+      - server-net
+    
   node-server:
     image: 'node:24-alpine'
     working_dir: '/home/node/server'
+    restart: always
     environment:
       - NODE_ENV=production
       - PORT=8082
@@ -9,10 +25,13 @@ services:
       - ./:/home/node/server
     networks:
       - server-net
+    depends_on:
+      - mongodb
     command: ['node', 'server.js']
 
   nginx-server:
     image: 'nginx:stable-alpine'
+    restart: always
     ports:
       - '8080:8080'
     volumes:
@@ -25,4 +44,7 @@ services:
 networks:
   server-net:
     driver: bridge
+
+volumes:
+  mongoData:
   
