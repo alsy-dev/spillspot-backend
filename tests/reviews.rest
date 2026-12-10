@@ -1,0 +1,16 @@
+POST http://localhost:8080/api/reviews/create
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDk5ZjI1YTUtYjgxMC00OGRmLWJlYjItZWQ0Yzc0YmJkODVjIiwidXNlcm5hbWUiOiJBbGkgU3lhdXFpZSIsImVtYWlsIjoiYWxpc3llYWdlckBnbWFpbC5jb20iLCJsb2dnZWRJbiI6MTc5Njg4MTU0MjkyMywiaWF0IjoxNzk2ODgxNTQyfQ.9IIcO4mexddqcqexG5uuZOm_0EUMQhKPz6fnLYGKahA
+
+{
+    "rating": 50,
+    "place_id": "239dcccc-6045-40d7-853d-bf3e7ea3534a",
+    "title": "Bagus banget",
+    "content": "Tempat Terbaik GOATED"
+}
+
+###
+
+GET http://localhost:8080/api/reviewn/239dcccc-6045-40d7-853d-bf3e7ea3534a
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDk5ZjI1YTUtYjgxMC00OGRmLWJlYjItZWQ0Yzc0YmJkODVjIiwidXNlcm5hbWUiOiJBbGkgU3lhdXFpZSIsImVtYWlsIjoiYWxpc3llYWdlckBnbWFpbC5jb20iLCJsb2dnZWRJbiI6MTc5Njg4MTU0MjkyMywiaWF0IjoxNzk2ODgxNTQyfQ.9IIcO4mexddqcqexG5uuZOm_0EUMQhKPz6fnLYGKahA

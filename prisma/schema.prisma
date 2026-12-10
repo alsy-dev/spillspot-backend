@@ -8,15 +8,22 @@ datasource db {
 }
 
 model places {
-  place_id   String               @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  place_id   String  @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   name       String
   categories String
-  location   Unsupported("point")
-  inside     String               @db.Uuid
+  inside     String? @db.Uuid
   tags       String
   image      String?
+  owner      String  @db.Uuid
+  deskripsi  String?
+  lat        Float?
+  long       Float?
+  alamat     String?
+  parkir_api String?
+  users      users   @relation(fields: [owner], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_places_users")
 
   @@id([place_id, tags])
+  @@index([owner], map: "fki_fk_places_users")
 }
 
 model reviews {
@@ -29,11 +36,12 @@ model reviews {
 }
 
 model users {
-  user_id    String    @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  username   String
+  user_id    String    @unique(map: "uid_unique") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  username   String?
   email      String
   password   String
   logged_out DateTime? @db.Timestamptz(6)
+  places     places[]
 
-  @@id([user_id, username, email])
+  @@id([user_id, email])
 }

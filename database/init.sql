@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict JzJxnRZETybCGq3WanUgEnQzd4D5NxgeNJ4iTGZpTrzpXEGmGaJCwQDQl23Bm5c
+\restrict R9UDOrd50HjDzdbsoD2Q4oxGLPSdVY4unTodk6ggTqyfDhSD7QeHrSQN2ssUtJL
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0
 
--- Started on 2026-12-10 10:33:35
+-- Started on 2026-12-10 11:55:32
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -51,13 +51,15 @@ CREATE TABLE public.places (
     place_id uuid DEFAULT public.uuid_generate_v4() NOT NULL,
     name text NOT NULL,
     categories text NOT NULL,
-    inside uuid NOT NULL,
+    inside uuid,
     tags text NOT NULL,
     image text,
     owner uuid NOT NULL,
     deskripsi text,
     lat double precision,
-    long double precision
+    long double precision,
+    alamat text,
+    parkir_api text
 );
 
 
@@ -102,7 +104,7 @@ ALTER TABLE public.users OWNER TO root;
 -- Data for Name: places; Type: TABLE DATA; Schema: public; Owner: root
 --
 
-COPY public.places (place_id, name, categories, inside, tags, image, owner, deskripsi, lat, long) FROM stdin;
+COPY public.places (place_id, name, categories, inside, tags, image, owner, deskripsi, lat, long, alamat, parkir_api) FROM stdin;
 \.
 
 
@@ -179,11 +181,11 @@ ALTER TABLE ONLY public.places
     ADD CONSTRAINT fk_places_users FOREIGN KEY (owner) REFERENCES public.users(user_id) NOT VALID;
 
 
--- Completed on 2026-12-10 10:33:42
+-- Completed on 2026-12-10 11:55:41
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict JzJxnRZETybCGq3WanUgEnQzd4D5NxgeNJ4iTGZpTrzpXEGmGaJCwQDQl23Bm5c
+\unrestrict R9UDOrd50HjDzdbsoD2Q4oxGLPSdVY4unTodk6ggTqyfDhSD7QeHrSQN2ssUtJL
 
