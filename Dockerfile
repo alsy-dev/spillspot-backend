@@ -4,13 +4,15 @@ WORKDIR /home/node/server
 
 COPY package.json package-lock.json* ./
 
-RUN npm ci --only=production
+RUN npm ci
 
-COPY . .
+COPY .env ./
+
+RUN npx prisma init --datasource-provider postgresql --output ../generated/prisma
 
 EXPOSE 8082
 
-CMD [ "node" , "server.js"]
+CMD [ "npm", "run", "start"]
 
 
 

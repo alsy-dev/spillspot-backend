@@ -1,33 +1,34 @@
 services:
 
-  # mongodb:
-  #   image: 'mongo:latest'
-  #   restart: always
-  #   environment:
-  #     - NODE_ENV=production
-  #     - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
-  #     - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASS}
-  #   # ports:
-  #   #   - "5432:5432"
-  #   volumes:
-  #     - mongoData:/var/lib/postgresql
-  #   networks:
-  #     - server-net
-    
+  postgresql-db:
+    image: 'postgres:alpine'
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - POSTGRES_USER=${PG_USER}
+      - POSTGRES_PASSWORD=${PG_PASS}
+      - POSTGRES_DB=${PG_DB}
+    volumes:
+      - pgData:/var/lib/postgresql
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - server-net
   node-server:
     build: .
-    # working_dir: '/home/node/server'
-    # restart: always
     environment:
       - NODE_ENV=production
       - PORT=8082
-    # volumes:
-    #   - ./:/home/node/server
+    volumes:
+      - ./src:/home/node/server/src
+      - ./lib:/home/node/server/lib
+      - ./routes:/home/node/server/routes
+      - ./middleware:/home/node/server/middleware
+      - ./server.ts:/home/node/server/server.ts
+      - ./uploads:/home/node/server/uploads
     networks:
       - server-net
-    # depends_on:
-    #   - mongodb
-    # command: ['node', 'server.js']
+    depends_on:
+      - postgresql-db
 
   nginx-server:
     image: 'nginx:stable-alpine'
@@ -46,5 +47,5 @@ networks:
     driver: bridge
 
 volumes:
-  mongoData:
+  pgData:
   

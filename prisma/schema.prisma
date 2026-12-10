@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model places {
+  place_id   String               @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  name       String
+  categories String
+  location   Unsupported("point")
+  inside     String               @db.Uuid
+  tags       String
+  image      String?
+
+  @@id([place_id, tags])
+}
+
+model reviews {
+  review_id String  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id   String  @db.Uuid
+  place_id  String  @db.Uuid
+  title     String?
+  content   String?
+  rating    Int     @default(0) @db.SmallInt
+}
+
+model users {
+  user_id    String    @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  username   String
+  email      String
+  password   String
+  logged_out DateTime? @db.Timestamptz(6)
+
+  @@id([user_id, username, email])
+}

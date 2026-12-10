@@ -1,0 +1,29 @@
+GET http://localhost:8080/
+
+###
+
+POST http://localhost:8080/auth/login/
+Content-Type: application/json
+
+{
+    "email": "alisyeager@gmail.com",
+    "password": "TUNG3SAHUR"
+}
+
+###
+
+POST http://localhost:8080/auth/register/
+Content-Type: application/json
+
+{
+    "username": "Ali Syauqie",
+    "email": "alisyeager@gmail.com",
+    "password": "TUNG3SAHUR"
+}
+
+###
+
+POST http://localhost:8080/auth/logout/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiZTQwNDI2MTEtMTRjNi00YTE3LTgwYWQtMDdlNTQxZWZkMzAzIiwidXNlcm5hbWUiOiJBbGkgU3lhdXFpZSIsImVtYWlsIjoiYWxpc3llYWdlckBnbWFpbC5jb20iLCJsb2dnZWRJbiI6MTc5Njg0NTQ0MDQ1MSwibG9nZ2VkT3V0Ijo0ODQsImlhdCI6MTc5Njg0NTQ0MH0.os95meUDszUygqHDS5S_Vp91qqLGrFGBITGvr6syWiU
+Content-Type: application/json
+
